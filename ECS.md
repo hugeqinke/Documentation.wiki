@@ -45,12 +45,20 @@ ECS can retrieve images from both ECR and dockerhub.  For this example, we'll be
   <img src="https://github.com/hugeqinke/Documentation/blob/main/create.png" width="50%" height="50%">
 </p>
 
-3. Upload the local image to ECR.  Follow these instructions to get the [aws account id](https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html#FindingYourAWSId).  Just run `aws sts get-caller-identity` or find the id under the user in IAM. 
+3. Prepare the upload.  Follow these instructions to get the [aws account id](https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html#FindingYourAWSId).  Just run `aws sts get-caller-identity` or find the id under the user in IAM. 
 ```
 docker tag b4b92c84645f [aws_account_id].dkr.ecr.region.amazonaws.com/yelp_fetcher
 ```
 
-4. We're now ready to create a cluster and run our ECS task. 
+4. Docker needs the AWS creds to be able to upload to ECR.  Run this command to login:
+```alias awsdocker="docker login -u AWS -p $(aws ecr get-login-password --region us-east-1) [aws_account_id].dkr.ecr.us-east-1.amazonaws.com"```
+
+5. (optional) To make this less of a headache, create an alias for the login process.
+
+6. Upload the image to ECR.  
+```docker push aws_account_id.dkr.ecr.region.amazonaws.com/yelp_fetcher```
+
+6. We're now ready to create a cluster and run our ECS task. 
 
 ### Part 3: Create the cluster ###
 1. View [existing clusters](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters).  Should these not suffice, feel free to create new clusters.  To bet started, click on **Create Cluster**
