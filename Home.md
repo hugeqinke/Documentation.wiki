@@ -1,1 +1,1 @@
-Documentation on setting up project files, etc
+Wiki for project setup, etc
