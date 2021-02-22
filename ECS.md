@@ -73,13 +73,25 @@ docker tag b4b92c84645f [aws_account_id].dkr.ecr.region.amazonaws.com/yelp_fetch
 
 3. Provide a **Task Definition Name**, select _ecsTaskExecutionRole_ for **Task Role** and **Task execution role**.  
 
-4. Keep the task size inputs as low as possible.  Set **Task Memory** to 0.5GB and **Task CPU (vCPU) to 0.25 vCPU wherever possible to minimize cost. Most of the batch job's we'll be running for now shouldn't need too much resources, but some tasks might need more in the future.
+4. Keep the task size inputs as low as possible.  Set **Task Memory** to 0.5GB and **Task CPU (vCPU)** to 0.25 vCPU wherever possible to minimize cost. Most of the batch job's we'll be running for now shouldn't need too much resources, but some tasks might need more in the future.
 
 5. Add the container.  For memory, make sure to provision a soft/hard limit less than what you selected for **Task Memory**
+<p align="center">
+  <img src="https://github.com/hugeqinke/Documentation/blob/main/Container.png" width="50%" height="50%">
+</p>
 
-6. If necessary, add parameters for your entrypoint.
+6. If application requires them, add any additional args or environment parameters under **Environment**.  For example, this will run the python task with command line args equivalent to `python yelp_fetcher.py --country japan --region tokyo`
+<p align="center">
+  <img src=":https//github.com/hugeqinke/Documentation/blob/main/EnvironmentVariables.png" width="50%" height="50%">
+</p>
 
-7. You're now ready to run the container
+
+
+
+7. The final settings should look similar to below.  You're now ready to run the container!
+<p align="center">
+  <img src="https://github.com/hugeqinke/Documentation/blob/main/Task.png" width="50%" height="50%">
+</p>
 
 ### Part 5: Running the container ###
 1. On the [task definitions](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions) page, select the task you want to run.  Under **Actions** choose run task.
