@@ -113,3 +113,8 @@ docker tag b4b92c84645f [aws_account_id].dkr.ecr.region.amazonaws.com/yelp_fetch
 3. Click on **Run task** to run the task.  You can now monitor the execution progress of the task on the dashboard.
 
 
+
+### Resources ###
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html
+https://docs.aws.amazon.com/AmazonECS/latest/userguide/fargate-getting-started.html
+https://lobster1234.github.io/2017/12/03/run-tasks-with-aws-fargate-and-lambda/
